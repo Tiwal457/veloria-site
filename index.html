@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloria — Agent IA Support Client pour E-commerce</title>
+<meta name="description" content="Veloria installe un agent IA personnalisé sur votre boutique e-commerce. Vos clients reçoivent des réponses instantanées 24h/24. Vous récupérez votre temps.">
+<meta property="og:title" content="Veloria — Agent IA Support Client pour E-commerce">
+<meta property="og:description" content="Un agent IA qui connaît votre boutique par cœur. Opérationnel en 5 jours.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0D0D0D;
+  --surface:#1A1A1A;
+  --surface2:#222222;
+  --gold:#B8956A;
+  --gold-light:#D4AC7A;
+  --text:#F5F0E8;
+  --muted:rgba(245,240,232,0.55);
+  --muted2:rgba(245,240,232,0.35);
+  --border:rgba(184,149,106,0.2);
+  --border2:rgba(255,255,255,0.08);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s,border-color 0.4s,backdrop-filter 0.4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(13,13,13,0.92);
+  backdrop-filter:blur(16px);
+  border-color:var(--border2);
+}
+.logo{font-family:var(--serif);font-size:1.45rem;letter-spacing:-0.01em;color:var(--text)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:0.85rem;color:var(--muted);text-decoration:none;transition:color 0.2s;font-weight:400}
+.nav-links a:hover{color:var(--text)}
+.nav-phone{font-size:0.82rem;color:var(--muted2);margin-right:0.5rem}
+.nav-cta{
+  background:var(--gold);color:var(--bg)!important;padding:0.6rem 1.4rem;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.06em;border-radius:2px;
+  text-decoration:none;transition:all 0.3s;position:relative;overflow:hidden;
+}
+.nav-cta::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.25) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.nav-cta:hover::after{transform:translateX(100%)}
+.nav-cta:hover{background:var(--gold-light);color:var(--bg)!important}
+
+/* ─── HERO ─── */
+.hero-wrap{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:8rem 3rem 5rem;overflow:hidden;
+}
+.hero-radial{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:900px;height:900px;
+  background:radial-gradient(circle,rgba(184,149,106,0.12) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+.hero-orb1{
+  position:absolute;top:15%;right:8%;width:280px;height:280px;
+  border-radius:50%;border:1px solid rgba(184,149,106,0.15);
+  animation:float1 8s ease-in-out infinite;pointer-events:none;z-index:0;
+}
+.hero-orb2{
+  position:absolute;bottom:20%;left:5%;width:180px;height:180px;
+  border-radius:50%;border:1px solid rgba(184,149,106,0.1);
+  animation:float2 11s ease-in-out infinite;pointer-events:none;z-index:0;
+}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(15px) rotate(-4deg)}}
+.hero-inner{
+  max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;position:relative;z-index:1;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--border);padding:0.4rem 1rem;
+  border-radius:100px;margin-bottom:2rem;background:rgba(184,149,106,0.06);
+}
+.hero-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-left h1{
+  font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,3.8rem);
+  line-height:1.12;letter-spacing:-0.02em;font-weight:400;margin-bottom:1.5rem;
+}
+.hero-left h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:500px;margin-bottom:2.5rem;line-height:1.8;font-weight:300}
+.ctas{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn-primary{
+  background:var(--gold);color:var(--bg);padding:0.9rem 2.2rem;
+  font-size:0.875rem;font-weight:500;letter-spacing:0.04em;
+  text-decoration:none;border-radius:2px;position:relative;overflow:hidden;
+  transition:all 0.3s;display:inline-block;cursor:pointer;border:none;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.3) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:hover{background:var(--gold-light);box-shadow:0 0 30px rgba(184,149,106,0.4)}
+.btn-outline{
+  color:var(--muted);font-size:0.875rem;text-decoration:none;
+  border:1px solid var(--border2);padding:0.9rem 2rem;border-radius:2px;
+  transition:all 0.3s;display:inline-block;cursor:pointer;background:none;
+}
+.btn-outline:hover{color:var(--text);border-color:var(--border)}
+.hero-stars{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:0.9rem}
+
+/* ─── CHAT WIDGET ─── */
+.chat-widget{
+  background:var(--surface);border:1px solid var(--border2);border-radius:16px;
+  padding:1.25rem;max-width:360px;width:100%;
+  box-shadow:0 25px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(184,149,106,0.1);
+}
+.chat-header{
+  display:flex;align-items:center;gap:0.75rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--border2);margin-bottom:1rem;
+}
+.chat-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#8B6A3E);
+  display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;
+}
+.chat-header-info{flex:1}
+.chat-header-name{font-size:0.82rem;font-weight:500;color:var(--text)}
+.chat-status{font-size:0.72rem;color:#4ade80;display:flex;align-items:center;gap:4px}
+.chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;animation:statusPulse 2s infinite}
+@keyframes statusPulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-msgs{display:flex;flex-direction:column;gap:0.75rem;min-height:180px}
+.msg{max-width:85%;padding:0.6rem 0.9rem;border-radius:10px;font-size:0.82rem;line-height:1.5}
+.msg.client{background:rgba(184,149,106,0.12);color:var(--text);align-self:flex-end;border:1px solid rgba(184,149,106,0.2)}
+.msg.agent{background:var(--surface2);color:var(--text);align-self:flex-start;border:1px solid var(--border2)}
+.msg.typing{background:var(--surface2);align-self:flex-start;border:1px solid var(--border2);padding:0.7rem 1rem}
+.typing-dots{display:flex;gap:4px;align-items:center}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes dot{0%,80%,100%{transform:scale(0.7);opacity:0.4}40%{transform:scale(1);opacity:1}}
+.msg-link{color:var(--gold);text-decoration:none;font-weight:500}
+.chat-input{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border2);display:flex;gap:0.5rem}
+.chat-input input{
+  flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border2);
+  border-radius:8px;padding:0.5rem 0.75rem;font-size:0.8rem;color:var(--muted);
+  font-family:var(--sans);outline:none;
+}
+.chat-send{
+  background:var(--gold);border:none;border-radius:8px;width:32px;height:32px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:0.8rem;transition:background 0.2s;
+}
+.chat-send:hover{background:var(--gold-light)}
+
+/* ─── LOGOS MARQUEE ─── */
+.logos-section{
+  padding:3rem 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  overflow:hidden;background:rgba(255,255,255,0.015);
+}
+.logos-label{text-align:center;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:2rem}
+.marquee-track{display:flex;gap:4rem;animation:marquee 22s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-logo{
+  font-family:var(--serif);font-size:1.1rem;color:var(--muted2);
+  letter-spacing:0.04em;white-space:nowrap;transition:color 0.3s;cursor:default;
+}
+.marquee-logo:hover{color:var(--gold)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── SECTIONS COMMUNES ─── */
+section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.s-label{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block}
+h2.sec-title{
+  font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.8rem);
+  line-height:1.18;letter-spacing:-0.02em;font-weight:400;margin-bottom:1.25rem;
+}
+h2.sec-title em{font-style:italic;color:var(--gold)}
+
+/* ─── PAIN POINTS ─── */
+.pb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.pb{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border2);
+  border-radius:12px;padding:2rem;
+  backdrop-filter:blur(8px);
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+}
+.pb:hover{
+  border-color:rgba(184,149,106,0.35);
+  box-shadow:0 0 30px rgba(184,149,106,0.08),inset 0 0 30px rgba(184,149,106,0.03);
+  transform:translateY(-3px);
+}
+.pb-icon{font-size:1.5rem;margin-bottom:1rem;display:block}
+.pb h3{font-family:var(--serif);font-size:1.05rem;font-weight:400;margin-bottom:0.6rem;color:var(--text)}
+.pb p{font-size:0.875rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* ─── SOLUTION ─── */
+.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3.5rem;align-items:start}
+.cap-list{display:flex;flex-direction:column;gap:1rem}
+.cap-item{display:flex;gap:1rem;align-items:flex-start}
+.cap-arrow{color:var(--gold);font-size:0.9rem;margin-top:0.15rem;flex-shrink:0}
+.cap-item p{font-size:0.9rem;color:var(--muted);line-height:1.7}
+.cap-item p strong{color:var(--text);font-weight:400}
+.scenarios{display:flex;flex-direction:column;gap:1.25rem}
+.scenario{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:12px;
+  padding:1.5rem;transition:border-color 0.3s,box-shadow 0.3s;
+}
+.scenario:hover{border-color:rgba(184,149,106,0.25);box-shadow:0 0 20px rgba(184,149,106,0.05)}
+.sc-msgs{display:flex;flex-direction:column;gap:0.6rem}
+.sc-msg{font-size:0.82rem;padding:0.5rem 0.8rem;border-radius:8px;line-height:1.5;max-width:90%}
+.sc-msg.user{background:rgba(184,149,106,0.1);color:var(--text);align-self:flex-end;border:1px solid rgba(184,149,106,0.15)}
+.sc-msg.bot{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.sc-msg .sc-link{color:var(--gold);text-decoration:underline}
+
+/* ─── METRICS ─── */
+.metrics-section{
+  background:var(--surface);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  padding:0;overflow:hidden;
+}
+.metrics-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.metric{
+  padding:3.5rem 2rem;text-align:center;border-right:1px solid var(--border2);
+  position:relative;overflow:hidden;transition:background 0.3s;
+}
+.metric:last-child{border-right:none}
+.metric::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(184,149,106,0.06) 0%,transparent 70%);
+  opacity:0;transition:opacity 0.4s;
+}
+.metric:hover::before{opacity:1}
+.metric-n{
+  font-family:var(--serif);font-size:3rem;letter-spacing:-0.04em;
+  color:var(--gold);margin-bottom:0.4rem;line-height:1;
+}
+.metric-l{font-size:0.78rem;color:var(--muted);letter-spacing:0.03em;line-height:1.5}
+
+/* ─── HOW IT WORKS ─── */
+.steps-wrap{position:relative;margin-top:4rem}
+.steps-line{
+  position:absolute;top:28px;left:calc(16.67% - 10px);right:calc(16.67% - 10px);
+  height:1px;background:linear-gradient(to right,var(--gold) 0%,rgba(184,149,106,0.3) 50%,var(--gold) 100%);
+  z-index:0;
+}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.step{position:relative;z-index:1}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.1rem;color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.step h3{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:0.7rem;color:var(--text)}
+.step p{font-size:0.875rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* ─── PRICING ─── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.pc{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:16px;
+  padding:2.25rem;display:flex;flex-direction:column;
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.pc.feat{
+  background:linear-gradient(135deg,rgba(184,149,106,0.12) 0%,rgba(184,149,106,0.04) 100%);
+  border-color:rgba(184,149,106,0.4);
+  box-shadow:0 0 40px rgba(184,149,106,0.08);
+  position:relative;
+}
+.pc.feat:hover{border-color:rgba(184,149,106,0.6);box-shadow:0 20px 60px rgba(184,149,106,0.15)}
+.pc-featured-label{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--bg);font-size:0.65rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 1rem;border-radius:100px;
+  white-space:nowrap;
+}
+.pc-badge{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block}
+.pc-name{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:0.4rem;color:var(--text)}
+.pc-price{font-family:var(--serif);font-size:2.5rem;letter-spacing:-0.04em;color:var(--text);margin-bottom:0.15rem}
+.pc-period{font-size:0.78rem;color:var(--muted);margin-bottom:2rem}
+.pc-list{list-style:none;margin-bottom:2rem;flex:1;display:flex;flex-direction:column;gap:0.6rem}
+.pc-list li{
+  font-size:0.85rem;padding:0.4rem 0;color:var(--muted);
+  display:flex;gap:0.65rem;align-items:flex-start;
+  border-bottom:1px solid var(--border2);font-weight:300;
+}
+.pc-list li:last-child{border-bottom:none}
+.pc-list li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:0.05rem}
+.pc .btn-primary{text-align:center}
+.pc .btn-outline{text-align:center}
+
+/* ─── FAQ ─── */
+.faq-list{margin-top:3rem;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border2)}
+.faq-item{border-bottom:1px solid var(--border2)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 0;cursor:pointer;
+  font-size:0.95rem;font-weight:400;color:var(--text);gap:2rem;
+  transition:color 0.2s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{
+  width:24px;height:24px;flex-shrink:0;border:1px solid var(--border2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--gold);
+  transition:transform 0.3s,background 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(184,149,106,0.1)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.4s ease;
+}
+.faq-a-inner{padding:0 0 1.5rem;font-size:0.875rem;color:var(--muted);line-height:1.8;font-weight:300}
+.faq-item.open .faq-a{max-height:200px}
+
+/* ─── FINAL CTA ─── */
+.final-cta{
+  padding:9rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(184,149,106,0.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.final-cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.final-cta h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:400;margin-bottom:1.25rem;line-height:1.2}
+.final-cta p{color:var(--muted);font-size:1rem;margin-bottom:2.5rem;line-height:1.8;font-weight:300}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:2.5rem 3rem;border-top:1px solid var(--border2);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;max-width:none;
+}
+.footer-links{display:flex;gap:2rem;align-items:center}
+.footer-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--text)}
+footer p{font-size:0.78rem;color:var(--muted2)}
+
+/* ─── FADE IN ─── */
+.fade{opacity:0;transform:translateY(22px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fade.on{opacity:1;transform:none}
+.fade-delay-1{transition-delay:0.1s}
+.fade-delay-2{transition-delay:0.2s}
+.fade-delay-3{transition-delay:0.3s}
+
+/* ─── TYPING CURSOR ─── */
+.cursor{display:inline-block;width:3px;height:1em;background:var(--gold);margin-left:3px;vertical-align:middle;animation:blink 1s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+/* ─── DIVIDER ─── */
+.divider{border:none;border-top:1px solid var(--border2);margin:0 3rem}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.5rem}
+  .nav-phone{display:none}
+  .hero-wrap{padding:7rem 1.5rem 4rem}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .chat-widget{max-width:100%}
+  section{padding:4rem 1.5rem}
+  .pb-grid{grid-template-columns:1fr}
+  .solution-grid{grid-template-columns:1fr}
+  .metrics-inner{grid-template-columns:repeat(2,1fr)}
+  .metric{border-right:none;border-bottom:1px solid var(--border2)}
+  .metric:nth-child(odd){border-right:1px solid var(--border2)}
+  .metric:nth-last-child(-n+2){border-bottom:none}
+  .steps{grid-template-columns:1fr}
+  .steps-line{display:none}
+  .pricing-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;align-items:center;padding:2rem 1.5rem}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+  .divider{margin:0 1.5rem}
+}
+@media(max-width:600px){
+  .hero-left h1{font-size:2.1rem}
+  .nav-links a:not(.nav-cta){display:none}
+  .ctas{flex-direction:column;align-items:flex-start}
+  .metrics-inner{grid-template-columns:1fr 1fr}
+  .metric{border-right:none;border-bottom:1px solid var(--border2)}
+  .metric:nth-child(odd){border-right:1px solid var(--border2)}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="logo">Vel<span>o</span>ria</div>
+  <div class="nav-links">
+    <a href="#comment">Comment ça marche</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#faq">FAQ</a>
+    <span class="nav-phone">+594 694 21 67 70</span>
+    <a href="#" onclick="openCalendly(event)" class="nav-cta">Réserver une démo</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero-wrap">
+  <div class="hero-radial"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-left fade">
+      <div class="hero-badge">Agent IA · Support client · E-commerce</div>
+      <h1 id="hero-title"></h1>
+      <p class="hero-sub">Veloria installe un agent IA personnalisé sur votre site. Vos clients reçoivent des réponses instantanées 24h/24. Vous récupérez votre temps.</p>
+      <div class="ctas">
+        <a href="#" onclick="openCalendly(event)" class="btn-primary">Réserver une démo gratuite</a>
+        <a href="#demo" class="btn-outline">Voir une démo</a>
+      </div>
+    </div>
+    <div class="hero-right fade fade-delay-2" id="demo">
+      <div class="chat-widget">
+        <div class="chat-header">
+          <div class="chat-avatar">✨</div>
+          <div class="chat-header-info">
+            <div class="chat-header-name">Agent Veloria</div>
+            <div class="chat-status">En ligne</div>
+          </div>
+        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="chat-input">
+          <input type="text" placeholder="Posez votre question…" readonly>
+          <button class="chat-send">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── PROBLÈME ─── -->
+<section class="fade">
+  <span class="s-label">Le problème</span>
+  <h2 class="sec-title">Vous gérez une boutique.<br>Pas un service client.</h2>
+  <div class="pb-grid">
+    <div class="pb fade fade-delay-1">
+      <span class="pb-icon">⏱</span>
+      <h3>Des heures perdues à répondre aux mêmes questions</h3>
+      <p>Livraison, retours, suivi de commande. Les mêmes réponses, encore et encore. Du temps que vous n'avez pas.</p>
+    </div>
+    <div class="pb fade fade-delay-2">
+      <span class="pb-icon">🌙</span>
+      <h3>Vos clients écrivent à 23h. Personne ne répond.</h3>
+      <p>Ils s'impatientent, annulent, laissent un avis négatif. Vous le découvrez le lundi matin.</p>
+    </div>
+    <div class="pb fade fade-delay-1">
+      <span class="pb-icon">💸</span>
+      <h3>Des ventes perdues par manque de réactivité</h3>
+      <p>Un prospect hésite. Il pose une question. Personne ne répond. Il achète ailleurs. En silence.</p>
+    </div>
+    <div class="pb fade fade-delay-2">
+      <span class="pb-icon">🔥</span>
+      <h3>Le support client vous épuise et vous distrait</h3>
+      <p>Ce n'est pas pour ça que vous avez lancé votre boutique. Vous vouliez créer, grandir — pas répondre à des emails toute la journée.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── SOLUTION ─── -->
+<section class="fade">
+  <span class="s-label">La solution</span>
+  <h2 class="sec-title">Un agent IA qui connaît votre<br>boutique <em>par cœur</em></h2>
+  <div class="solution-grid">
+    <div class="cap-list fade">
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Répond 24h/24</strong> dans votre ton de marque</p></div>
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Suit les commandes Shopify</strong> en temps réel</p></div>
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Gère les retours</strong> et remboursements</p></div>
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Collecte les infos</strong> avant d'escalader vers vous</p></div>
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Détecte l'émotion</strong> du client et adapte sa réponse</p></div>
+      <div class="cap-item"><span class="cap-arrow">→</span><p><strong>Escalade les cas complexes</strong> à votre équipe avec un résumé</p></div>
+    </div>
+    <div class="scenarios fade fade-delay-2">
+      <div class="scenario">
+        <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem">Client inquiet</div>
+        <div class="sc-msgs">
+          <div class="sc-msg user">Ça fait 6 jours, je n'ai rien reçu 😟</div>
+          <div class="sc-msg bot">Pas de panique ! Je viens de vérifier votre commande #4521. Elle est en transit et sera livrée demain avant 18h. <a href="#" class="sc-link">Suivre mon colis →</a></div>
+        </div>
+      </div>
+      <div class="scenario">
+        <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem">Produit défectueux</div>
+        <div class="sc-msgs">
+          <div class="sc-msg user">Mon produit est arrivé cassé.</div>
+          <div class="sc-msg bot">Je suis vraiment désolé. Pour traiter votre dossier rapidement, pouvez-vous me donner votre numéro de commande ?</div>
+        </div>
+      </div>
+      <div class="scenario">
+        <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem">Question avant achat</div>
+        <div class="sc-msgs">
+          <div class="sc-msg user">C'est adapté pour une peau sensible ?</div>
+          <div class="sc-msg bot">Oui, absolument ! Notre formule est testée dermatologiquement et convient aux peaux sensibles. Souhaitez-vous que je vous envoie la fiche complète ?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MÉTRIQUES ─── -->
+<div class="metrics-section fade">
+  <div class="metrics-inner">
+    <div class="metric">
+      <div class="metric-n" data-target="70" data-suffix="%">0%</div>
+      <div class="metric-l">messages traités<br>automatiquement</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n" data-target="10" data-suffix="h">0h</div>
+      <div class="metric-l">récupérées par<br>semaine en moyenne</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n" data-prefix="<" data-target="30" data-suffix="s">&lt;30s</div>
+      <div class="metric-l">temps de<br>réponse moyen</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n" data-static="24/7">24/7</div>
+      <div class="metric-l">disponible<br>sans interruption</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── COMMENT ÇA MARCHE ─── -->
+<section id="comment" class="fade">
+  <span class="s-label">Processus</span>
+  <h2 class="sec-title">Opérationnel en 5 jours.<br>Sans effort de votre côté.</h2>
+  <div class="steps-wrap">
+    <div class="steps-line"></div>
+    <div class="steps">
+      <div class="step fade fade-delay-1">
+        <div class="step-num">01</div>
+        <h3>Onboarding</h3>
+        <p>On apprend à connaître votre boutique. Un formulaire de 30 minutes. On fait le travail, pas vous.</p>
+      </div>
+      <div class="step fade fade-delay-2">
+        <div class="step-num">02</div>
+        <h3>Configuration</h3>
+        <p>On configure votre agent IA avec vos produits, vos politiques et votre ton de marque.</p>
+      </div>
+      <div class="step fade fade-delay-3">
+        <div class="step-num">03</div>
+        <h3>Déploiement</h3>
+        <p>On installe le widget sur votre site. Une ligne de code. Votre agent est en ligne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── TARIFS ─── -->
+<section id="tarifs" class="fade">
+  <span class="s-label">Tarifs</span>
+  <h2 class="sec-title">Simple, transparent,<br>sans surprise.</h2>
+  <div class="pricing-grid">
+    <div class="pc fade fade-delay-1">
+      <span class="pc-badge">Démarrage</span>
+      <div class="pc-name">Setup</div>
+      <div class="pc-price">500€</div>
+      <div class="pc-period">paiement unique</div>
+      <ul class="pc-list">
+        <li>Configuration complète de l'agent</li>
+        <li>Base de connaissance personnalisée</li>
+        <li>Widget installé sur votre site</li>
+        <li>Tests et validation</li>
+      </ul>
+      <a href="#" onclick="openCalendly(event)" class="btn-outline">Démarrer</a>
+    </div>
+    <div class="pc feat fade fade-delay-2">
+      <div class="pc-featured-label">Le plus complet</div>
+      <span class="pc-badge" style="margin-top:1rem">Recommandé</span>
+      <div class="pc-name">Pro</div>
+      <div class="pc-price">300€</div>
+      <div class="pc-period">par mois · sans engagement</div>
+      <ul class="pc-list">
+        <li>Tout le plan Basic</li>
+        <li>Connexion Shopify temps réel</li>
+        <li>Rapport analytics avancé</li>
+        <li>Support prioritaire</li>
+        <li>Amélioration continue de l'agent</li>
+      </ul>
+      <a href="#" onclick="openCalendly(event)" class="btn-primary">Réserver une démo</a>
+    </div>
+    <div class="pc fade fade-delay-3">
+      <span class="pc-badge">Essentiel</span>
+      <div class="pc-name">Basic</div>
+      <div class="pc-price">150€</div>
+      <div class="pc-period">par mois · sans engagement</div>
+      <ul class="pc-list">
+        <li>Maintenance de l'agent</li>
+        <li>Mises à jour de la base de connaissance</li>
+        <li>Rapport mensuel</li>
+        <li>Support standard</li>
+      </ul>
+      <a href="#" onclick="openCalendly(event)" class="btn-outline">Démarrer</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─── FAQ ─── -->
+<section id="faq" class="fade">
+  <span class="s-label">FAQ</span>
+  <h2 class="sec-title">Questions fréquentes</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        En combien de temps l'agent est-il opérationnel ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Entre 3 et 5 jours ouvrés après l'onboarding. On s'occupe de tout — vous n'avez qu'à valider le résultat final.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        L'agent peut-il vraiment suivre les commandes Shopify ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Oui, avec la formule Pro, il se connecte à votre Shopify et consulte les commandes en temps réel. Le client pose une question, l'agent connaît immédiatement l'état de la commande.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Que se passe-t-il si l'agent ne sait pas répondre ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Il escalade automatiquement à votre équipe avec un résumé complet de la conversation. Vous n'intervenez que quand c'est vraiment nécessaire.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Puis-je personnaliser le ton de l'agent ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Absolument. L'agent parle exactement comme vous voulez : formel, chaleureux, jeune, premium. Tout est calé lors de l'onboarding.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Y a-t-il un engagement minimum ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Aucun. Les formules mensuelles Basic et Pro sont sans engagement. Vous pouvez arrêter à tout moment.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─── -->
+<div class="final-cta fade">
+  <div class="final-cta-inner">
+    <span class="s-label" style="display:block;text-align:center;margin-bottom:1.5rem">Prêt à passer à l'action ?</span>
+    <h2>Récupérez vos soirées.<br>Vos clients méritent mieux.</h2>
+    <p>Une démo gratuite de 30 minutes. On vous montre l'agent en action sur votre boutique.</p>
+    <a href="#" onclick="openCalendly(event)" class="btn-primary" style="font-size:0.95rem;padding:1rem 2.8rem">Réserver ma démo gratuite →</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="logo" style="font-size:1.15rem">Vel<span>o</span>ria</div>
+  <div class="footer-links">
+    <a href="#comment">Comment ça marche</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:moreautiwal54@gmail.com">Contact</a>
+  </div>
+  <p>© 2026 Veloria · Tous droits réservés · moreautiwal54@gmail.com</p>
+</footer>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+/* ─── CALENDLY ─── */
+function openCalendly(e){
+  e.preventDefault();
+  if(window.Calendly){
+    Calendly.initPopupWidget({url:'https://calendly.com/moreautiwal54/30min'});
+  } else {
+    window.open('https://calendly.com/moreautiwal54/30min','_blank');
+  }
+}
+
+/* ─── NAVBAR SCROLL ─── */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>40);
+},{passive:true});
+
+/* ─── FADE IN ─── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:0.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+setTimeout(()=>{
+  document.querySelectorAll('.hero-left,.hero-right').forEach(el=>el.classList.add('on'));
+},150);
+
+/* ─── TYPING HERO ─── */
+const titleEl=document.getElementById('hero-title');
+const titleText='Votre boutique mérite un support client à la hauteur.';
+const goldWord='hauteur';
+let ti=0;
+function typeTitle(){
+  if(ti<titleText.length){
+    const char=titleText[ti];
+    const done=titleText.slice(0,ti+1);
+    const idx=done.lastIndexOf(goldWord);
+    let html='';
+    if(idx!==-1&&done.length>=idx+goldWord.length){
+      html=done.slice(0,idx)+'<em>'+done.slice(idx)+'</em>';
+    } else {
+      html=done;
+    }
+    titleEl.innerHTML=html+'<span class="cursor"></span>';
+    ti++;
+    setTimeout(typeTitle,ti<30?80:45);
+  } else {
+    titleEl.innerHTML=titleText.replace(goldWord,'<em>'+goldWord+'</em>');
+  }
+}
+setTimeout(typeTitle,600);
+
+/* ─── CHAT ANIMATION ─── */
+const chatEl=document.getElementById('chat-msgs');
+const conv=[
+  {type:'client',text:'Où est ma commande ?'},
+  {type:'typing'},
+  {type:'agent',text:'Je vais vérifier ça pour vous…'},
+  {type:'typing'},
+  {type:'agent',text:'Votre commande #1234 est en transit — livraison prévue demain avant 18h ✓',link:true},
+];
+let ci=0;
+function addMsg(){
+  if(ci>=conv.length){
+    setTimeout(()=>{chatEl.innerHTML='';ci=0;setTimeout(runChat,800);},3000);
+    return;
+  }
+  const m=conv[ci++];
+  if(m.type==='typing'){
+    const d=document.createElement('div');
+    d.className='msg typing';
+    d.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+    chatEl.appendChild(d);
+    chatEl.scrollTop=chatEl.scrollHeight;
+    setTimeout(()=>{d.remove();addMsg();},1400);
+  } else {
+    const d=document.createElement('div');
+    d.className='msg '+(m.type==='client'?'client':'agent');
+    d.textContent=m.text;
+    if(m.link){
+      d.innerHTML=m.text.replace('✓','')+'<br><a href="#" class="msg-link">Suivre mon colis →</a>';
+    }
+    chatEl.appendChild(d);
+    chatEl.scrollTop=chatEl.scrollHeight;
+    setTimeout(addMsg,m.type==='client'?900:700);
+  }
+}
+function runChat(){ci=0;addMsg();}
+setTimeout(runChat,1200);
+
+/* ─── METRICS COUNTER ─── */
+const metricObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting||e.target.dataset.counted)return;
+    e.target.dataset.counted='1';
+    const els=e.target.querySelectorAll('[data-target]');
+    els.forEach(el=>{
+      if(el.dataset.static)return;
+      const target=+el.dataset.target;
+      const prefix=el.dataset.prefix||'';
+      const suffix=el.dataset.suffix||'';
+      let n=0;
+      const step=Math.max(1,Math.floor(target/60));
+      const t=setInterval(()=>{
+        n=Math.min(n+step,target);
+        el.textContent=prefix+n+suffix;
+        if(n>=target){clearInterval(t);el.textContent=prefix+target+suffix;}
+      },18);
+    });
+  });
+},{threshold:0.3});
+const msec=document.querySelector('.metrics-section');
+if(msec)metricObs.observe(msec);
+
+/* ─── FAQ ACCORDION ─── */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>
